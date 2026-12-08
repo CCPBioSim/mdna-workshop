@@ -20,9 +20,6 @@ RUN pip install --no-cache-dir \
     matplotlib==3.11.2 \
     seaborn==0.13.2
 
-COPY docker/fix-nglview.sh /tmp/fix-nglview.sh
-RUN bash /tmp/fix-nglview.sh
-
 # Clone workshop contents
 COPY --chown=1000:100 content/ ./
 # RUN rm -rf AUTHORS LICENSE README.md docker .git .github
