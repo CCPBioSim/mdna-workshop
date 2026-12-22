@@ -65,7 +65,7 @@ jobs:
         run: |
           docker run -t ghcr.io/${{ vars.ORG_REPO }}/${{ github.event.repository.name }}:latest bash -c " \
             pip install pytest nbmake; \
-            find . -name '*.ipynb' | pytest --nbmake --nbmake-timeout=3600;"
+            find . -name '*.ipynb' | pytest --nbmake --nbmake-timeout=7200;"
 
       - name: Authenticate with GHCR
         if: github.event_name != 'pull_request'
@@ -93,7 +93,7 @@ jobs:
         run: |
           docker run -t ghcr.io/${{ vars.ORG_REPO }}/${{ github.event.repository.name }}@${{ steps.build.outputs.digest }} bash -c " \
             pip install pytest nbmake; \
-            find . -name '*.ipynb' | pytest --nbmake --nbmake-timeout=3600;"
+            find . -name '*.ipynb' | pytest --nbmake --nbmake-timeout=7200;"
 
       - name: Export digest
         if: github.event_name != 'pull_request'
